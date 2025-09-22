@@ -3,22 +3,22 @@ import 'package:flutter/material.dart';
 class ProfileScreen extends StatelessWidget {
   final Map<String, dynamic> user;
 
-  ProfileScreen({required this.user});
+  const ProfileScreen({super.key, required this.user});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('My Profile'),
+        title: const Text('My Profile'),
         backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
         automaticallyImplyLeading: false,
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(24),
+        padding: const EdgeInsets.all(24),
         child: Column(
           children: [
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             Container(
               width: 120,
               height: 120,
@@ -26,16 +26,16 @@ class ProfileScreen extends StatelessWidget {
                 color: Colors.blue[100],
                 shape: BoxShape.circle,
               ),
-              child: Icon(
+              child: const Icon(
                 Icons.person,
                 size: 60,
                 color: Colors.blue,
               ),
             ),
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             Card(
               child: Padding(
-                padding: EdgeInsets.all(20),
+                padding: const EdgeInsets.all(20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -47,18 +47,21 @@ class ProfileScreen extends StatelessWidget {
                         color: Colors.blue[800],
                       ),
                     ),
-                    SizedBox(height: 16),
-                    _buildInfoRow(Icons.person, 'Name', user['name'] ?? 'Unknown'),
-                    _buildInfoRow(Icons.email, 'Email', user['email'] ?? 'Unknown'),
-                    _buildInfoRow(Icons.badge, 'User ID', user['id']?.toString() ?? 'Unknown'),
+                    const SizedBox(height: 16),
+                    _buildInfoRow(
+                        Icons.person, 'Name', user['name'] ?? 'Unknown'),
+                    _buildInfoRow(
+                        Icons.email, 'Email', user['email'] ?? 'Unknown'),
+                    _buildInfoRow(Icons.badge, 'User ID',
+                        user['id']?.toString() ?? 'Unknown'),
                   ],
                 ),
               ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             Card(
               child: Padding(
-                padding: EdgeInsets.all(20),
+                padding: const EdgeInsets.all(20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -70,7 +73,7 @@ class ProfileScreen extends StatelessWidget {
                         color: Colors.blue[800],
                       ),
                     ),
-                    SizedBox(height: 16),
+                    const SizedBox(height: 16),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
@@ -83,15 +86,15 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             Card(
               color: Colors.blue[50],
               child: Padding(
-                padding: EdgeInsets.all(16),
+                padding: const EdgeInsets.all(16),
                 child: Row(
                   children: [
-                    Icon(Icons.info_outline, color: Colors.blue),
-                    SizedBox(width: 12),
+                    const Icon(Icons.info_outline, color: Colors.blue),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: Text(
                         'Use Campus Helper to find and book available classrooms across your campus.',
@@ -113,11 +116,11 @@ class ProfileScreen extends StatelessWidget {
 
   Widget _buildInfoRow(IconData icon, String label, String value) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Row(
         children: [
           Icon(icon, size: 20, color: Colors.grey[600]),
-          SizedBox(width: 12),
+          const SizedBox(width: 12),
           Expanded(
             flex: 2,
             child: Text(
@@ -132,7 +135,7 @@ class ProfileScreen extends StatelessWidget {
             flex: 3,
             child: Text(
               value,
-              style: TextStyle(
+              style: const TextStyle(
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -154,10 +157,10 @@ class ProfileScreen extends StatelessWidget {
           ),
           child: Icon(icon, color: Colors.blue),
         ),
-        SizedBox(height: 8),
+        const SizedBox(height: 8),
         Text(
           value,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
             color: Colors.blue,
@@ -165,7 +168,7 @@ class ProfileScreen extends StatelessWidget {
         ),
         Text(
           label,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 12,
             color: Colors.grey,
           ),

@@ -5,7 +5,8 @@ class ClassroomCard extends StatelessWidget {
   final Classroom classroom;
   final VoidCallback onTap;
 
-  ClassroomCard({
+  const ClassroomCard({
+    super.key,
     required this.classroom,
     required this.onTap,
   });
@@ -13,20 +14,19 @@ class ClassroomCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      margin: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       child: ListTile(
         leading: CircleAvatar(
-          backgroundColor: classroom.status == 'available'
-              ? Colors.green
-              : Colors.red,
-          child: Icon(
+          backgroundColor:
+              classroom.status == 'available' ? Colors.green : Colors.red,
+          child: const Icon(
             Icons.meeting_room,
             color: Colors.white,
           ),
         ),
         title: Text(
           '${classroom.roomNumber} (${classroom.building})',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         subtitle: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -38,12 +38,8 @@ class ClassroomCard extends StatelessWidget {
           ],
         ),
         trailing: Icon(
-          classroom.status == 'available'
-              ? Icons.check_circle
-              : Icons.cancel,
-          color: classroom.status == 'available'
-              ? Colors.green
-              : Colors.red,
+          classroom.status == 'available' ? Icons.check_circle : Icons.cancel,
+          color: classroom.status == 'available' ? Colors.green : Colors.red,
         ),
         onTap: onTap,
       ),

@@ -1,0 +1,20 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Flutter upgrade dependencies and clean build",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"$ErrorActionPreference='Stop'; cd C:\\campus_helper2; if (!(Get-Command flutter.exe -ErrorAction SilentlyContinue)) { Write-Error 'Flutter not found in PATH. Install Flutter or open a Flutter-enabled terminal.' }; flutter --version --suppress-analytics | Out-Host; flutter pub upgrade --suppress-analytics | Out-Host; flutter clean --suppress-analytics | Out-Host; flutter pub get --suppress-analytics | Out-Host; flutter run --suppress-analytics"
+			],
+			"problemMatcher": [
+				"$eslint - stylish"
+			]
+		}
+	]
+}

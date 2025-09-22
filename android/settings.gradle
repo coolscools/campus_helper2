@@ -23,7 +23,8 @@ pluginManagement {
 
 plugins {
     id "dev.flutter.flutter-plugin-loader" version "1.0.0"
-    id "com.android.application" version "7.3.0" apply false
+    // Bump Android Gradle Plugin to 8.3.x to match Gradle 8.6 and Flutter requirements
+    id "com.android.application" version "8.3.2" apply false
 }
 
 include ":app"

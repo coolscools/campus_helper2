@@ -11,7 +11,7 @@ import 'login_screen.dart';
 class HomeScreen extends StatefulWidget {
   final Map<String, dynamic> user;
 
-  HomeScreen({required this.user});
+  const HomeScreen({super.key, required this.user});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -29,11 +29,113 @@ class _HomeScreenState extends State<HomeScreen> {
     _loadClassrooms();
   }
 
+  Future<void> _showAddClassroomDialog() async {
+    final roomController = TextEditingController();
+    final buildingController = TextEditingController();
+    final capacityController = TextEditingController();
+    final amenitiesController = TextEditingController();
+
+    final formKey = GlobalKey<FormState>();
+
+    final result = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Add Classroom'),
+        content: Form(
+          key: formKey,
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                TextFormField(
+                  controller: roomController,
+                  decoration: const InputDecoration(labelText: 'Room Number'),
+                  validator: (v) =>
+                      (v == null || v.trim().isEmpty) ? 'Required' : null,
+                ),
+                TextFormField(
+                  controller: buildingController,
+                  decoration: const InputDecoration(labelText: 'Building'),
+                  validator: (v) =>
+                      (v == null || v.trim().isEmpty) ? 'Required' : null,
+                ),
+                TextFormField(
+                  controller: capacityController,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(labelText: 'Capacity'),
+                  validator: (v) {
+                    if (v == null || v.trim().isEmpty) return 'Required';
+                    final n = int.tryParse(v);
+                    if (n == null || n <= 0) return 'Enter a valid number';
+                    return null;
+                  },
+                ),
+                TextFormField(
+                  controller: amenitiesController,
+                  decoration: const InputDecoration(
+                    labelText: 'Amenities (optional)',
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () async {
+              if (formKey.currentState?.validate() != true) return;
+              try {
+                await _db.insertClassroom({
+                  'room_number': roomController.text.trim(),
+                  'building': buildingController.text.trim(),
+                  'capacity': int.parse(capacityController.text.trim()),
+                  'amenities': amenitiesController.text.trim().isEmpty
+                      ? null
+                      : amenitiesController.text.trim(),
+                  'status': 'available',
+                });
+                if (mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Classroom added.'),
+                      backgroundColor: Colors.green,
+                    ),
+                  );
+                }
+                if (mounted) Navigator.pop(ctx, true);
+              } catch (e) {
+                if (mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text('Failed to add classroom: $e'),
+                      backgroundColor: Colors.red,
+                    ),
+                  );
+                }
+              }
+            },
+            child: const Text('Add'),
+          ),
+        ],
+      ),
+    );
+
+    if (result == true) {
+      await _loadClassrooms();
+    }
+  }
+
   Future<void> _loadClassrooms() async {
     try {
-      final List<Map<String, dynamic>> classroomData = await _db.getAllClassrooms();
+      final List<Map<String, dynamic>> classroomData =
+          await _db.getAllClassrooms();
       setState(() {
-        classrooms = classroomData.map((data) => Classroom.fromMap(data)).toList();
+        classrooms =
+            classroomData.map((data) => Classroom.fromMap(data)).toList();
         _isLoading = false;
       });
     } catch (e) {
@@ -58,18 +160,18 @@ class _HomeScreenState extends State<HomeScreen> {
   void _handleLogout() {
     Navigator.pushAndRemoveUntil(
       context,
-      MaterialPageRoute(builder: (context) => LoginScreen()),
-          (route) => false,
+      MaterialPageRoute(builder: (context) => const LoginScreen()),
+      (route) => false,
     );
   }
 
   Widget _buildClassroomsList() {
     if (_isLoading) {
-      return Center(child: CircularProgressIndicator());
+      return const Center(child: CircularProgressIndicator());
     }
 
     if (classrooms.isEmpty) {
-      return Center(
+      return const Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -91,20 +193,19 @@ class _HomeScreenState extends State<HomeScreen> {
         itemBuilder: (context, index) {
           final classroom = classrooms[index];
           return Card(
-            margin: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
             child: ListTile(
               leading: CircleAvatar(
-                backgroundColor: classroom.status == 'available'
-                    ? Colors.green
-                    : Colors.red,
-                child: Icon(
+                backgroundColor:
+                    classroom.status == 'available' ? Colors.green : Colors.red,
+                child: const Icon(
                   Icons.meeting_room,
                   color: Colors.white,
                 ),
               ),
               title: Text(
                 '${classroom.roomNumber} (${classroom.building})',
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -119,9 +220,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 classroom.status == 'available'
                     ? Icons.check_circle
                     : Icons.cancel,
-                color: classroom.status == 'available'
-                    ? Colors.green
-                    : Colors.red,
+                color:
+                    classroom.status == 'available' ? Colors.green : Colors.red,
               ),
               onTap: () {
                 Navigator.push(
@@ -143,7 +243,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final List<Widget> _screens = [
+    final List<Widget> screens = [
       _buildClassroomsList(),
       SearchScreen(user: widget.user),
       MyBookingsScreen(user: widget.user),
@@ -153,19 +253,30 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Campus Helper'),
+        title: const Text('Campus Helper'),
         backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
         automaticallyImplyLeading: false,
       ),
-      body: _screens[_selectedIndex],
+      body: screens[_selectedIndex],
+      floatingActionButton: _selectedIndex == 0
+          ? FloatingActionButton.extended(
+              onPressed: _showAddClassroomDialog,
+              backgroundColor: Colors.blue,
+              icon: const Icon(Icons.add, color: Colors.white),
+              label: const Text(
+                'Add Classroom',
+                style: TextStyle(color: Colors.white),
+              ),
+            )
+          : null,
       bottomNavigationBar: BottomNavigationBar(
         type: BottomNavigationBarType.fixed,
         currentIndex: _selectedIndex,
         onTap: _onItemTapped,
         selectedItemColor: Colors.blue,
         unselectedItemColor: Colors.grey,
-        items: [
+        items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.class_),
             label: 'Classrooms',

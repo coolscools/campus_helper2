@@ -10,6 +10,7 @@ class ClassroomDetailsScreen extends StatelessWidget {
   final DatabaseHelper _db = DatabaseHelper();
 
   ClassroomDetailsScreen({
+    super.key,
     required this.classroom,
     required this.user,
   });
@@ -17,7 +18,7 @@ class ClassroomDetailsScreen extends StatelessWidget {
   Future<void> _bookClassroom(BuildContext context) async {
     try {
       final now = DateTime.now();
-      final endTime = now.add(Duration(hours: 1));
+      final endTime = now.add(const Duration(hours: 1));
 
       // Create booking
       final booking = {
@@ -61,35 +62,36 @@ class ClassroomDetailsScreen extends StatelessWidget {
         foregroundColor: Colors.white,
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Card(
               child: Padding(
-                padding: EdgeInsets.all(16),
+                padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
-                        Icon(
+                        const Icon(
                           Icons.meeting_room,
                           size: 32,
                           color: Colors.blue,
                         ),
-                        SizedBox(width: 12),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Text(
                             classroom.roomNumber,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                         ),
                         Container(
-                          padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 4),
                           decoration: BoxDecoration(
                             color: classroom.status == 'available'
                                 ? Colors.green
@@ -98,7 +100,7 @@ class ClassroomDetailsScreen extends StatelessWidget {
                           ),
                           child: Text(
                             classroom.status.toUpperCase(),
-                            style: TextStyle(
+                            style: const TextStyle(
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
                               fontSize: 12,
@@ -111,10 +113,10 @@ class ClassroomDetailsScreen extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             Card(
               child: Padding(
-                padding: EdgeInsets.all(16),
+                padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -126,9 +128,11 @@ class ClassroomDetailsScreen extends StatelessWidget {
                         color: Colors.blue[800],
                       ),
                     ),
-                    SizedBox(height: 12),
-                    _buildInfoRow(Icons.location_on, 'Building', classroom.building),
-                    _buildInfoRow(Icons.people, 'Capacity', '${classroom.capacity} students'),
+                    const SizedBox(height: 12),
+                    _buildInfoRow(
+                        Icons.location_on, 'Building', classroom.building),
+                    _buildInfoRow(Icons.people, 'Capacity',
+                        '${classroom.capacity} students'),
                     _buildInfoRow(
                       Icons.featured_play_list,
                       'Amenities',
@@ -137,26 +141,27 @@ class ClassroomDetailsScreen extends StatelessWidget {
                     _buildInfoRow(
                       Icons.access_time,
                       'Current Time',
-                      DateFormat('MMM dd, yyyy - hh:mm a').format(DateTime.now()),
+                      DateFormat('MMM dd, yyyy - hh:mm a')
+                          .format(DateTime.now()),
                     ),
                   ],
                 ),
               ),
             ),
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             if (classroom.status == 'available') ...[
               Card(
                 color: Colors.green[50],
                 child: Padding(
-                  padding: EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(16),
                   child: Column(
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.check_circle,
                         color: Colors.green,
                         size: 48,
                       ),
-                      SizedBox(height: 8),
+                      const SizedBox(height: 8),
                       Text(
                         'This classroom is available for booking!',
                         style: TextStyle(
@@ -170,7 +175,7 @@ class ClassroomDetailsScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               SizedBox(
                 width: double.infinity,
                 height: 48,
@@ -182,7 +187,7 @@ class ClassroomDetailsScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  child: Text(
+                  child: const Text(
                     'Book This Classroom',
                     style: TextStyle(
                       fontSize: 16,
@@ -196,15 +201,15 @@ class ClassroomDetailsScreen extends StatelessWidget {
               Card(
                 color: Colors.red,
                 child: Padding(
-                  padding: EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(16),
                   child: Column(
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.cancel,
                         color: Colors.red,
                         size: 48,
                       ),
-                      SizedBox(height: 8),
+                      const SizedBox(height: 8),
                       Text(
                         'This classroom is currently occupied',
                         style: TextStyle(
@@ -227,11 +232,11 @@ class ClassroomDetailsScreen extends StatelessWidget {
 
   Widget _buildInfoRow(IconData icon, String label, String value) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
           Icon(icon, size: 20, color: Colors.grey[600]),
-          SizedBox(width: 12),
+          const SizedBox(width: 12),
           Expanded(
             flex: 2,
             child: Text(
@@ -246,7 +251,7 @@ class ClassroomDetailsScreen extends StatelessWidget {
             flex: 3,
             child: Text(
               value,
-              style: TextStyle(
+              style: const TextStyle(
                 fontWeight: FontWeight.w400,
               ),
             ),

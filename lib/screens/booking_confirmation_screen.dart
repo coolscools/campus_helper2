@@ -4,7 +4,8 @@ class BookingConfirmationScreen extends StatelessWidget {
   final String roomNumber;
   final String building;
 
-  BookingConfirmationScreen({
+  const BookingConfirmationScreen({
+    super.key,
     required this.roomNumber,
     required this.building,
   });
@@ -13,31 +14,31 @@ class BookingConfirmationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Booking Confirmed'),
+        title: const Text('Booking Confirmed'),
         backgroundColor: Colors.green,
         foregroundColor: Colors.white,
         automaticallyImplyLeading: false,
       ),
       body: Center(
         child: Padding(
-          padding: EdgeInsets.all(24),
+          padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
                 width: 120,
                 height: 120,
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: Colors.green,
                   shape: BoxShape.circle,
                 ),
-                child: Icon(
+                child: const Icon(
                   Icons.check,
                   color: Colors.white,
                   size: 60,
                 ),
               ),
-              SizedBox(height: 32),
+              const SizedBox(height: 32),
               Text(
                 'Booking Successful!',
                 style: TextStyle(
@@ -47,10 +48,10 @@ class BookingConfirmationScreen extends StatelessWidget {
                 ),
                 textAlign: TextAlign.center,
               ),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               Card(
                 child: Padding(
-                  padding: EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(16),
                   child: Column(
                     children: [
                       Text(
@@ -61,35 +62,43 @@ class BookingConfirmationScreen extends StatelessWidget {
                           color: Colors.grey[800],
                         ),
                       ),
-                      SizedBox(height: 12),
+                      const SizedBox(height: 12),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Room:', style: TextStyle(fontWeight: FontWeight.w500)),
-                          Text(roomNumber, style: TextStyle(fontWeight: FontWeight.bold)),
+                          const Text('Room:',
+                              style: TextStyle(fontWeight: FontWeight.w500)),
+                          Text(roomNumber,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold)),
                         ],
                       ),
-                      SizedBox(height: 8),
+                      const SizedBox(height: 8),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Building:', style: TextStyle(fontWeight: FontWeight.w500)),
-                          Text(building, style: TextStyle(fontWeight: FontWeight.bold)),
+                          const Text('Building:',
+                              style: TextStyle(fontWeight: FontWeight.w500)),
+                          Text(building,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold)),
                         ],
                       ),
-                      SizedBox(height: 8),
-                      Row(
+                      const SizedBox(height: 8),
+                      const Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text('Duration:', style: TextStyle(fontWeight: FontWeight.w500)),
-                          Text('1 hour', style: TextStyle(fontWeight: FontWeight.bold)),
+                          Text('Duration:',
+                              style: TextStyle(fontWeight: FontWeight.w500)),
+                          Text('1 hour',
+                              style: TextStyle(fontWeight: FontWeight.bold)),
                         ],
                       ),
                     ],
                   ),
                 ),
               ),
-              SizedBox(height: 32),
+              const SizedBox(height: 32),
               SizedBox(
                 width: double.infinity,
                 height: 48,
@@ -103,7 +112,7 @@ class BookingConfirmationScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                     ),
                   ),
-                  child: Text(
+                  child: const Text(
                     'Back to Home',
                     style: TextStyle(
                       fontSize: 16,
@@ -113,12 +122,12 @@ class BookingConfirmationScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: 16),
+              const SizedBox(height: 16),
               TextButton(
                 onPressed: () {
                   Navigator.popUntil(context, (route) => route.isFirst);
                 },
-                child: Text('View My Bookings'),
+                child: const Text('View My Bookings'),
               ),
             ],
           ),

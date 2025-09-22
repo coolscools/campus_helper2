@@ -3,19 +3,19 @@ import 'package:flutter/material.dart';
 class SettingsScreen extends StatelessWidget {
   final VoidCallback onLogout;
 
-  SettingsScreen({required this.onLogout});
+  const SettingsScreen({super.key, required this.onLogout});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Settings'),
+        title: const Text('Settings'),
         backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
         automaticallyImplyLeading: false,
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(16),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -27,14 +27,15 @@ class SettingsScreen extends StatelessWidget {
                 color: Colors.blue[800],
               ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             Card(
               child: Column(
                 children: [
                   ListTile(
-                    leading: Icon(Icons.notifications, color: Colors.blue),
-                    title: Text('Notifications'),
-                    subtitle: Text('Manage booking reminders'),
+                    leading:
+                        const Icon(Icons.notifications, color: Colors.blue),
+                    title: const Text('Notifications'),
+                    subtitle: const Text('Manage booking reminders'),
                     trailing: Switch(
                       value: true,
                       onChanged: (value) {
@@ -42,21 +43,21 @@ class SettingsScreen extends StatelessWidget {
                       },
                     ),
                   ),
-                  Divider(height: 1),
+                  const Divider(height: 1),
                   ListTile(
-                    leading: Icon(Icons.language, color: Colors.blue),
-                    title: Text('Language'),
-                    subtitle: Text('English'),
-                    trailing: Icon(Icons.arrow_forward_ios),
+                    leading: const Icon(Icons.language, color: Colors.blue),
+                    title: const Text('Language'),
+                    subtitle: const Text('English'),
+                    trailing: const Icon(Icons.arrow_forward_ios),
                     onTap: () {
                       // Handle language selection
                     },
                   ),
-                  Divider(height: 1),
+                  const Divider(height: 1),
                   ListTile(
-                    leading: Icon(Icons.dark_mode, color: Colors.blue),
-                    title: Text('Dark Mode'),
-                    subtitle: Text('Toggle dark theme'),
+                    leading: const Icon(Icons.dark_mode, color: Colors.blue),
+                    title: const Text('Dark Mode'),
+                    subtitle: const Text('Toggle dark theme'),
                     trailing: Switch(
                       value: false,
                       onChanged: (value) {
@@ -67,7 +68,7 @@ class SettingsScreen extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             Text(
               'Support',
               style: TextStyle(
@@ -76,35 +77,35 @@ class SettingsScreen extends StatelessWidget {
                 color: Colors.blue[800],
               ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             Card(
               child: Column(
                 children: [
                   ListTile(
-                    leading: Icon(Icons.help_outline, color: Colors.blue),
-                    title: Text('Help & Support'),
-                    subtitle: Text('Get help using the app'),
-                    trailing: Icon(Icons.arrow_forward_ios),
+                    leading: const Icon(Icons.help_outline, color: Colors.blue),
+                    title: const Text('Help & Support'),
+                    subtitle: const Text('Get help using the app'),
+                    trailing: const Icon(Icons.arrow_forward_ios),
                     onTap: () {
                       _showHelpDialog(context);
                     },
                   ),
-                  Divider(height: 1),
+                  const Divider(height: 1),
                   ListTile(
-                    leading: Icon(Icons.info_outline, color: Colors.blue),
-                    title: Text('About'),
-                    subtitle: Text('App version and info'),
-                    trailing: Icon(Icons.arrow_forward_ios),
+                    leading: const Icon(Icons.info_outline, color: Colors.blue),
+                    title: const Text('About'),
+                    subtitle: const Text('App version and info'),
+                    trailing: const Icon(Icons.arrow_forward_ios),
                     onTap: () {
                       _showAboutDialog(context);
                     },
                   ),
-                  Divider(height: 1),
+                  const Divider(height: 1),
                   ListTile(
-                    leading: Icon(Icons.feedback, color: Colors.blue),
-                    title: Text('Send Feedback'),
-                    subtitle: Text('Help us improve the app'),
-                    trailing: Icon(Icons.arrow_forward_ios),
+                    leading: const Icon(Icons.feedback, color: Colors.blue),
+                    title: const Text('Send Feedback'),
+                    subtitle: const Text('Help us improve the app'),
+                    trailing: const Icon(Icons.arrow_forward_ios),
                     onTap: () {
                       _showFeedbackDialog(context);
                     },
@@ -112,7 +113,7 @@ class SettingsScreen extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: 24),
+            const SizedBox(height: 24),
             Text(
               'Account',
               style: TextStyle(
@@ -121,16 +122,17 @@ class SettingsScreen extends StatelessWidget {
                 color: Colors.blue[800],
               ),
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 16),
             Card(
               child: ListTile(
-                leading: Icon(Icons.logout, color: Colors.red),
-                title: Text(
+                leading: const Icon(Icons.logout, color: Colors.red),
+                title: const Text(
                   'Logout',
                   style: TextStyle(color: Colors.red),
                 ),
-                subtitle: Text('Sign out of your account'),
-                trailing: Icon(Icons.arrow_forward_ios, color: Colors.red),
+                subtitle: const Text('Sign out of your account'),
+                trailing:
+                    const Icon(Icons.arrow_forward_ios, color: Colors.red),
                 onTap: () {
                   _showLogoutDialog(context);
                 },
@@ -147,21 +149,21 @@ class SettingsScreen extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Logout'),
-          content: Text('Are you sure you want to logout?'),
+          title: const Text('Logout'),
+          content: const Text('Are you sure you want to logout?'),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
               },
-              child: Text('Cancel'),
+              child: const Text('Cancel'),
             ),
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
                 onLogout();
               },
-              child: Text(
+              child: const Text(
                 'Logout',
                 style: TextStyle(color: Colors.red),
               ),
@@ -177,13 +179,14 @@ class SettingsScreen extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Help & Support'),
-          content: SingleChildScrollView(
+          title: const Text('Help & Support'),
+          content: const SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                Text('How to use Campus Helper:', style: TextStyle(fontWeight: FontWeight.bold)),
+                Text('How to use Campus Helper:',
+                    style: TextStyle(fontWeight: FontWeight.bold)),
                 SizedBox(height: 8),
                 Text('1. Login with your credentials'),
                 Text('2. Browse available classrooms'),
@@ -191,7 +194,8 @@ class SettingsScreen extends StatelessWidget {
                 Text('4. Book available classrooms'),
                 Text('5. View your bookings'),
                 SizedBox(height: 12),
-                Text('Need more help? Contact support at support@campushelper.com'),
+                Text(
+                    'Need more help? Contact support at support@campushelper.com'),
               ],
             ),
           ),
@@ -200,7 +204,7 @@ class SettingsScreen extends StatelessWidget {
               onPressed: () {
                 Navigator.of(context).pop();
               },
-              child: Text('Got it'),
+              child: const Text('Got it'),
             ),
           ],
         );
@@ -213,8 +217,8 @@ class SettingsScreen extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('About Campus Helper'),
-          content: Column(
+          title: const Text('About Campus Helper'),
+          content: const Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -232,7 +236,7 @@ class SettingsScreen extends StatelessWidget {
               onPressed: () {
                 Navigator.of(context).pop();
               },
-              child: Text('Close'),
+              child: const Text('Close'),
             ),
           ],
         );
@@ -247,11 +251,11 @@ class SettingsScreen extends StatelessWidget {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Send Feedback'),
+          title: const Text('Send Feedback'),
           content: TextField(
             controller: feedbackController,
             maxLines: 4,
-            decoration: InputDecoration(
+            decoration: const InputDecoration(
               hintText: 'Tell us what you think about the app...',
               border: OutlineInputBorder(),
             ),
@@ -261,19 +265,19 @@ class SettingsScreen extends StatelessWidget {
               onPressed: () {
                 Navigator.of(context).pop();
               },
-              child: Text('Cancel'),
+              child: const Text('Cancel'),
             ),
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
+                  const SnackBar(
                     content: Text('Thank you for your feedback!'),
                     backgroundColor: Colors.green,
                   ),
                 );
               },
-              child: Text('Send'),
+              child: const Text('Send'),
             ),
           ],
         );

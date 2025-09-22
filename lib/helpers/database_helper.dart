@@ -158,4 +158,44 @@ class DatabaseHelper {
       WHERE b.user_id = ? AND b.status = 'active'
     ''', [userId]);
   }
+
+  // New: Cancel a booking and free the classroom
+  Future<void> cancelBooking(int bookingId) async {
+    final db = await database;
+    await db.transaction((txn) async {
+      // Find the booking to get classroom_id
+      final rows = await txn.query(
+        'bookings',
+        where: 'id = ?',
+        whereArgs: [bookingId],
+        limit: 1,
+      );
+      if (rows.isEmpty) {
+        throw Exception('Booking not found');
+      }
+      final classroomId = rows.first['classroom_id'] as int;
+
+      // Mark booking as cancelled (so it disappears from active list)
+      await txn.update(
+        'bookings',
+        {'status': 'cancelled'},
+        where: 'id = ?',
+        whereArgs: [bookingId],
+      );
+
+      // Mark the classroom as available again
+      await txn.update(
+        'classrooms',
+        {'status': 'available'},
+        where: 'id = ?',
+        whereArgs: [classroomId],
+      );
+    });
+  }
+
+  // New: Add a new classroom
+  Future<int> insertClassroom(Map<String, dynamic> classroom) async {
+    final db = await database;
+    return await db.insert('classrooms', classroom);
+  }
 }

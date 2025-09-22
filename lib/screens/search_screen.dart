@@ -6,7 +6,7 @@ import 'classroom_details_screen.dart';
 class SearchScreen extends StatefulWidget {
   final Map<String, dynamic> user;
 
-  SearchScreen({required this.user});
+  const SearchScreen({super.key, required this.user});
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -33,7 +33,8 @@ class _SearchScreenState extends State<SearchScreen> {
     try {
       final results = await _db.searchClassrooms(query.trim());
       setState(() {
-        _searchResults = results.map((data) => Classroom.fromMap(data)).toList();
+        _searchResults =
+            results.map((data) => Classroom.fromMap(data)).toList();
         _isSearching = false;
       });
     } catch (e) {
@@ -53,7 +54,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Search Classrooms'),
+        title: const Text('Search Classrooms'),
         backgroundColor: Colors.blue,
         foregroundColor: Colors.white,
         automaticallyImplyLeading: false,
@@ -61,23 +62,23 @@ class _SearchScreenState extends State<SearchScreen> {
       body: Column(
         children: [
           Container(
-            padding: EdgeInsets.all(16),
+            padding: const EdgeInsets.all(16),
             child: TextField(
               controller: _searchController,
               decoration: InputDecoration(
                 hintText: 'Search by room number or building...',
-                prefixIcon: Icon(Icons.search),
+                prefixIcon: const Icon(Icons.search),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
-                  icon: Icon(Icons.clear),
-                  onPressed: () {
-                    _searchController.clear();
-                    _search('');
-                  },
-                )
+                        icon: const Icon(Icons.clear),
+                        onPressed: () {
+                          _searchController.clear();
+                          _search('');
+                        },
+                      )
                     : null,
               ),
               onChanged: _search,
@@ -85,80 +86,83 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
           Expanded(
             child: _isSearching
-                ? Center(child: CircularProgressIndicator())
+                ? const Center(child: CircularProgressIndicator())
                 : _searchResults.isEmpty
-                ? Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.search,
-                    size: 64,
-                    color: Colors.grey,
-                  ),
-                  SizedBox(height: 16),
-                  Text(
-                    _searchController.text.isEmpty
-                        ? 'Enter keywords to search classrooms'
-                        : 'No classrooms found',
-                    style: TextStyle(
-                      fontSize: 18,
-                      color: Colors.grey,
-                    ),
-                  ),
-                ],
-              ),
-            )
-                : ListView.builder(
-              itemCount: _searchResults.length,
-              itemBuilder: (context, index) {
-                final classroom = _searchResults[index];
-                return Card(
-                  margin: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                  child: ListTile(
-                    leading: CircleAvatar(
-                      backgroundColor: classroom.status == 'available'
-                          ? Colors.green
-                          : Colors.red,
-                      child: Icon(
-                        Icons.meeting_room,
-                        color: Colors.white,
-                      ),
-                    ),
-                    title: Text(
-                      '${classroom.roomNumber} (${classroom.building})',
-                      style: TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    subtitle: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Capacity: ${classroom.capacity}'),
-                        Text('Status: ${classroom.status}'),
-                      ],
-                    ),
-                    trailing: Icon(
-                      classroom.status == 'available'
-                          ? Icons.check_circle
-                          : Icons.cancel,
-                      color: classroom.status == 'available'
-                          ? Colors.green
-                          : Colors.red,
-                    ),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => ClassroomDetailsScreen(
-                            classroom: classroom,
-                            user: widget.user,
-                          ),
+                    ? Center(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const Icon(
+                              Icons.search,
+                              size: 64,
+                              color: Colors.grey,
+                            ),
+                            const SizedBox(height: 16),
+                            Text(
+                              _searchController.text.isEmpty
+                                  ? 'Enter keywords to search classrooms'
+                                  : 'No classrooms found',
+                              style: const TextStyle(
+                                fontSize: 18,
+                                color: Colors.grey,
+                              ),
+                            ),
+                          ],
                         ),
-                      );
-                    },
-                  ),
-                );
-              },
-            ),
+                      )
+                    : ListView.builder(
+                        itemCount: _searchResults.length,
+                        itemBuilder: (context, index) {
+                          final classroom = _searchResults[index];
+                          return Card(
+                            margin: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 4),
+                            child: ListTile(
+                              leading: CircleAvatar(
+                                backgroundColor: classroom.status == 'available'
+                                    ? Colors.green
+                                    : Colors.red,
+                                child: const Icon(
+                                  Icons.meeting_room,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              title: Text(
+                                '${classroom.roomNumber} (${classroom.building})',
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold),
+                              ),
+                              subtitle: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('Capacity: ${classroom.capacity}'),
+                                  Text('Status: ${classroom.status}'),
+                                ],
+                              ),
+                              trailing: Icon(
+                                classroom.status == 'available'
+                                    ? Icons.check_circle
+                                    : Icons.cancel,
+                                color: classroom.status == 'available'
+                                    ? Colors.green
+                                    : Colors.red,
+                              ),
+                              onTap: () {
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        ClassroomDetailsScreen(
+                                      classroom: classroom,
+                                      user: widget.user,
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          );
+                        },
+                      ),
           ),
         ],
       ),
